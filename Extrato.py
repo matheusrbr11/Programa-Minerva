@@ -229,7 +229,9 @@ def processar_arquivos_csv(pasta_raiz: str):
             df = pd.read_csv(arquivo, sep=',', encoding='windows-1252', header=None, dtype=str, names=[0, 1, 2])
             if df.empty:
                 continue
-            
+
+            df = df.apply(lambda coluna: coluna.str.strip()).replace('-', np.nan)
+
             indices_validos = []
             ignorar = False
 
